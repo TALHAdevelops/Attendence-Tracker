@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="bg-gray-900 text-white flex">
+
+    <!-- Sidebar -->
+    <aside class="bg-gray-800 text-white w-64 min-h-screen p-4">
+        <h1 class="text-2xl font-bold mb-6">Menu</h1>
+        <nav>
+            <ul>
+                <li class="mb-4">
+                    <a href="#" id="attendance-marker-link" class="flex items-center p-2 text-base font-normal text-white rounded-lg hover:bg-gray-700">
+                        <i class="fas fa-check-circle mr-3"></i>
+                        Attendance Marker
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="attendance-tracker-link" class="flex items-center p-2 text-base font-normal text-white rounded-lg hover:bg-gray-700">
+                        <i class="fas fa-history mr-3"></i>
+                        Attendance Tracker
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8">
+        <!-- Navbar -->
+        <header class="bg-gray-800 p-4 rounded-lg flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold">Dashboard</h2>
+            <div class="flex items-center">
+                <span id="username-display" class="mr-4"></span>
+                <button id="logout-button" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg transition duration-300">Logout</button>
+            </div>
+        </header>
+
+        <!-- Attendance Marker Section -->
+        <section id="attendance-marker-section" class="bg-gray-800 p-6 rounded-lg">
+            <h3 class="text-2xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-blue-500">Mark Attendance</h3>
+            <div class="flex">
+                <input type="text" id="rollno-input" placeholder="Enter Roll Number" class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <button id="search-rollno-button" class="bg-teal-500 hover:bg-teal-600 text-white font-bold py-2 px-4 rounded-r-lg transition duration-300">Search</button>
+            </div>
+        </section>
+
+        <!-- Attendance Tracker Section (Initially Hidden) -->
+        <section id="attendance-tracker-section" class="bg-gray-800 p-6 rounded-lg hidden">
+            <h3 class="text-2xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-blue-500">Track Attendance</h3>
+            <div class="flex">
+                <input type="text" id="tracker-rollno-input" placeholder="Enter Roll Number" class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <button id="track-rollno-button" class="bg-teal-500 hover:bg-teal-600 text-white font-bold py-2 px-4 rounded-r-lg transition duration-300">Track</button>
+                <button id="show-all-button" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg ml-2 transition duration-300">Show All Students</button>
+            </div>
+            <div id="tracker-output" class="mt-4"></div>
+        </section>
+
+        <!-- Student Info Popup (Initially Hidden) -->
+        <div id="student-popup" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center hidden transition-opacity duration-300">
+            <div class="bg-gray-800 p-8 rounded-lg shadow-lg w-full max-w-sm transform transition-transform duration-300 scale-95">
+                <div class="flex justify-between items-center mb-4">
+                    <h4 class="text-xl font-bold">Student Information</h4>
+                    <button id="close-popup" class="text-gray-400 hover:text-white">&times;</button>
+                </div>
+                <div id="student-info"></div>
+                <div class="mt-4">
+                    <label for="attendance-date" class="block mb-2 text-sm font-medium">Select Date</label>
+                    <input type="date" id="attendance-date" name="attendance-date" class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+                </div>
+                <div class="flex justify-end mt-6">
+                    <button id="present-button" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg mr-2 transition duration-300">Present</button>
+                    <button id="absent-button" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg transition duration-300">Absent</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
